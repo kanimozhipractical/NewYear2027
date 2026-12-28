@@ -233,3 +233,27 @@ footer {
         padding: 14px 20px;
     }
 }
+
+/* WhatsApp Share Button */
+
+.whatsapp-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 14px 25px;
+    border: 1px solid #25D366;
+    border-radius: 50px;
+    background: transparent;
+    color: #25D366;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background: #25D366;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+}
