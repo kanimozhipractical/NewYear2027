@@ -260,28 +260,8 @@ whatsappBtn.addEventListener("click", function () {
     );
 
 });
-const whatsappBtn = document.getElementById("whatsappBtn");
 
-whatsappBtn.addEventListener("click", function () {
 
-    const wish = document.getElementById("wishMessage").textContent;
-
-    if (!wish.trim()) {
-        alert("Please generate a New Year wish first! ❤️");
-        return;
-    }
-
-    const message = encodeURIComponent(
-        "🎉 Happy New Year 2027! 🎆\n\n" +
-        wish +
-        "\n\nVisit: https://kanimozhipractical.github.io/NewYear2027/"
-    );
-
-    window.open(
-        "https://api.whatsapp.com/send?text=" + message,
-        "_blank"
-    );
-});
 // COPY NEW YEAR WISH
 
 const copyBtn = document.getElementById("copyBtn");
