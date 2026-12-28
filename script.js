@@ -282,3 +282,30 @@ whatsappBtn.addEventListener("click", function () {
         "_blank"
     );
 });
+// COPY NEW YEAR WISH
+
+const copyBtn = document.getElementById("copyBtn");
+
+copyBtn.addEventListener("click", async function () {
+
+    const wish = document.getElementById("wishMessage").textContent;
+
+    if (!wish.trim()) {
+        alert("Please generate a wish first! ❤️");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(wish);
+
+        copyBtn.textContent = "✅ Wish Copied!";
+
+        setTimeout(() => {
+            copyBtn.textContent = "📋 Copy New Year Wish";
+        }, 2000);
+
+    } catch (error) {
+        alert("Copy failed. Please try again!");
+    }
+
+});
