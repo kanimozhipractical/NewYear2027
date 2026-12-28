@@ -286,26 +286,31 @@ whatsappBtn.addEventListener("click", function () {
 
 const copyBtn = document.getElementById("copyBtn");
 
-copyBtn.addEventListener("click", async function () {
+if (copyBtn) {
 
-    const wish = document.getElementById("wishMessage").textContent;
+    copyBtn.addEventListener("click", async function () {
 
-    if (!wish.trim()) {
-        alert("Please generate a wish first! ❤️");
-        return;
-    }
+        const wish = document.getElementById("wishMessage").textContent.trim();
 
-    try {
-        await navigator.clipboard.writeText(wish);
+        const status = document.getElementById("copyStatus");
 
-        copyBtn.textContent = "✅ Wish Copied!";
+        if (!wish) {
+            status.textContent = "Please generate a wish first! ❤️";
+            return;
+        }
 
-        setTimeout(() => {
-            copyBtn.textContent = "📋 Copy New Year Wish";
-        }, 2000);
+        try {
 
-    } catch (error) {
-        alert("Copy failed. Please try again!");
-    }
+            await navigator.clipboard.writeText(wish);
 
-});
+            status.textContent = "✅ Wish copied successfully!";
+
+        } catch (error) {
+
+            status.textContent = "Copy failed. Please try again.";
+
+        }
+
+    });
+
+}
