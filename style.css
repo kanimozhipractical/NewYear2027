@@ -333,3 +333,28 @@ footer {
     font-size: 14px;
     margin-top: 10px;
 }
+/* NEW YEAR ANIMATED GREETING GIF */
+
+.new-year-gif-section {
+    text-align: center;
+    margin: 50px auto 30px;
+    padding: 25px 15px;
+}
+
+.new-year-gif-section h2 {
+    color: #ffd700;
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+.new-year-gif {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 0 auto;
+    border: 3px solid #ffd700;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
