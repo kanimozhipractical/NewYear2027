@@ -294,3 +294,109 @@ if (copyBtn) {
     });
 
 }
+// DOWNLOAD GREETING CARD
+const downloadCardBtn = document.getElementById("downloadCardBtn");
+
+if (downloadCardBtn) {
+    downloadCardBtn.addEventListener("click", function () {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = 1200;
+        canvas.height = 800;
+
+        // Background
+        const gradient = ctx.createLinearGradient(0, 0, 1200, 800);
+        gradient.addColorStop(0, "#25000e");
+        gradient.addColorStop(0.5, "#65001f");
+        gradient.addColorStop(1, "#18000a");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1200, 800);
+
+        // Decorative stars
+        for (let i = 0; i < 100; i++) {
+            ctx.beginPath();
+            ctx.arc(
+                Math.random() * 1200,
+                Math.random() * 800,
+                Math.random() * 2 + 1,
+                0,
+                Math.PI * 2
+            );
+            ctx.fillStyle = "#ffd700";
+            ctx.fill();
+        }
+
+        // Border
+        ctx.strokeStyle = "#ffd700";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(35, 35, 1130, 730);
+
+        ctx.textAlign = "center";
+
+        // Heading
+        ctx.fillStyle = "#ffd700";
+        ctx.font = "bold 65px Georgia";
+        ctx.fillText("HAPPY NEW YEAR", 600, 230);
+
+        // Year
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 150px Georgia";
+        ctx.fillText("2027", 600, 400);
+
+        // Wish
+        const wishElement = document.getElementById("wishMessage");
+        const wish = wishElement && wishElement.textContent.trim()
+            ? wishElement.textContent.trim()
+            : "May your year be filled with happiness and success!";
+
+        ctx.fillStyle = "#ffc0cb";
+        ctx.font = "28px Georgia";
+
+        const words = wish.split(" ");
+        let line = "";
+        let y = 500;
+
+        words.forEach(function (word) {
+            const testLine = line + word + " ";
+            if (ctx.measureText(testLine).width > 950 && line !== "") {
+                ctx.fillText(line.trim(), 600, y);
+                line = word + " ";
+                y += 42;
+            } else {
+                line = testLine;
+            }
+        });
+
+        if (line.trim()) {
+            ctx.fillText(line.trim(), 600, y);
+        }
+
+        ctx.fillStyle = "#ffd700";
+        ctx.font = "25px Georgia";
+        ctx.fillText(
+            "Wishing you happiness, peace, success & beautiful memories!",
+            600,
+            680
+        );
+
+        // Download
+        try {
+            const link = document.createElement("a");
+            link.download = "Happy-New-Year-2027-Greeting-Card.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+
+            const status = document.getElementById("downloadStatus");
+            if (status) {
+                status.textContent = "🎉 Greeting card downloaded successfully!";
+            }
+        } catch (error) {
+            const status = document.getElementById("downloadStatus");
+            if (status) {
+                status.textContent = "Unable to download. Please try again.";
+            }
+        }
+    });
+}
